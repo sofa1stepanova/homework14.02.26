@@ -7,23 +7,22 @@
         "любимый цвет: черный",
         "др: 24.06.2007",
         "любимый спорт: бег и настольный теннис",
-        "хобби: в случайный момент делать что-то, что может понадобится завтра: писать тг бота, делать игру, учить язык программирования и тд",
         "домашний питомец: кошка",
         "есть брат",
         "любимое животное: муфлоны",
         "любимое время года: весна",
         "любимое время суток: сумерки",
     ];
-    
+
     const canvas = document.getElementById('gameCanvas');
     const ctx = canvas.getContext('2d');
     const obstacleCountElement = document.getElementById('obstacleCount');
     const gameOverMessage = document.getElementById('gameOverMessage');
-    
+
     canvas.width = 1200;
     canvas.height = 400;
     const groundY = 340;
-    
+
     const playerWidth = 44;
     const playerHight = 58;
     const cactusWidth = 20;
@@ -31,7 +30,7 @@
     const cactusSpeed = 5;
     const gravity = 0.8;
     const jumpForse = -15;
-    
+
     let player = {
         x: 80,
         y: groundY - playerHight,
@@ -51,12 +50,12 @@
     let gameStarted = false;
 
     obstacleCountElement.innerText = passedObstacles;
-    
+
     function getRandomDeathMessage() {
         const randomIndex = Math.floor(Math.random() * deathMessages.length);
         return deathMessages[randomIndex];
     }
-    
+
     function jump() {
         if (!gameOver && player.onGround) {
             player.vy = player.jumpPower;
@@ -83,7 +82,7 @@
             jump();
         }
     });
-    
+
     function resetGame() {
         gameOver = false;
         gameStarted = true;
@@ -98,7 +97,7 @@
         gameOverMessage.innerText = '';
         obstacleCountElement.innerText = passedObstacles;
     }
-    
+
     function spawnObstacle() {
         let cactus = {
             x: canvas.width,
@@ -110,11 +109,11 @@
         };
         obstacles.push(cactus);
     }
-    
+
     function updateScore() {
         obstacleCountElement.innerText = passedObstacles;
     }
-    
+
     function draw() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -134,20 +133,75 @@
                 ctx.fillRect(x + 30, groundY + 7, 2, 3);
             }
         }
+        
+        ctx.fillStyle = '#8b4513';
+        ctx.fillRect(player.x, player.y + 15, 50, 25); 
+        
+        ctx.fillStyle = '#5d3a1a';
 
-        ctx.fillStyle = '#535353';
-        ctx.fillRect(player.x, player.y, playerWidth, playerHight);
-        ctx.fillRect(player.x - 8, player.y + playerHight - 12, 8, 8);
-        ctx.fillRect(player.x + 5, player.y + playerHight, 6, 6);
-        ctx.fillRect(player.x + 20, player.y + playerHight, 6, 6);
+        ctx.fillRect(player.x + 5, player.y + playerHight - 16, 8, 15);
+        ctx.fillRect(player.x + 17, player.y + playerHight - 16, 8, 15);
+        ctx.fillRect(player.x + 32, player.y + playerHight - 16, 8, 15);
+        ctx.fillRect(player.x + 44, player.y + playerHight - 16, 8, 15);
+
+        ctx.fillStyle = '#4a2c1a';
+        ctx.fillRect(player.x + 5, player.y + playerHight - 3, 8, 5);
+        ctx.fillRect(player.x + 17, player.y + playerHight - 3, 8, 5);
+        ctx.fillRect(player.x + 32, player.y + playerHight - 3, 8, 5);
+        ctx.fillRect(player.x + 44, player.y + playerHight - 3, 8, 5);
+
+        ctx.fillStyle = '#a0522d'; 
+        ctx.fillRect(player.x + 45, player.y + 15, 18, 18); 
+
+        ctx.fillStyle = '#8b4513';
+        ctx.fillRect(player.x + 47, player.y + 10, 5, 8);
+        ctx.fillRect(player.x + 56, player.y + 10, 5, 8);
+
+        ctx.fillStyle = '#654321';
+
+        ctx.fillRect(player.x + 48, player.y + 3, 4, 8);
+        ctx.fillRect(player.x + 45, player.y + 6, 4, 6);
+        ctx.fillRect(player.x + 42, player.y + 9, 4, 4);
+
+        ctx.fillRect(player.x + 58, player.y + 3, 4, 8);
+        ctx.fillRect(player.x + 61, player.y + 6, 4, 6);
+        ctx.fillRect(player.x + 64, player.y + 9, 4, 4);
+
+        ctx.fillStyle = '#8b4513';
+        ctx.fillRect(player.x + 46, player.y, 3, 3);
+        ctx.fillRect(player.x + 61, player.y, 3, 3);
+
+        ctx.fillStyle = '#000000';
+        ctx.beginPath();
+        ctx.arc(player.x + 52, player.y + 21, 2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(player.x + 60, player.y + 21, 2, 0, Math.PI * 2);
+        ctx.fill();
 
         ctx.fillStyle = '#ffffff';
         ctx.beginPath();
-        ctx.arc(player.x + playerWidth - 8, player.y + 15, 4, 0, 2 * Math.PI);
+        ctx.arc(player.x + 53, player.y + 20.5, 0.8, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = '#2b2b2b';
         ctx.beginPath();
-        ctx.arc(player.x + playerWidth - 8, player.y + 15, 2, 0, 2 * Math.PI);
+        ctx.arc(player.x + 61, player.y + 20.5, 0.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffaaaa';
+        ctx.beginPath();
+        ctx.arc(player.x + 56, player.y + 27, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = '#884444';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(player.x + 54, player.y + 30);
+        ctx.lineTo(player.x + 58, player.y + 30);
+        ctx.stroke();
+
+        ctx.fillStyle = '#a0522d';
+        ctx.beginPath();
+        ctx.fillRect(player.x - 8, player.y + 28, 6, 6);
         ctx.fill();
 
         ctx.fillStyle = '#4a6a4a';
@@ -168,7 +222,7 @@
             ctx.fillText('↑ ПРЫЖОК', canvas.width / 2 - 60, canvas.height / 2 + 30);
         }
     }
-    
+
     function update() {
         if (gameOver) return;
 
@@ -213,7 +267,7 @@
 
                 gameOver = true;
                 gameStarted = false;
-                
+
                 gameOverMessage.innerText = getRandomDeathMessage();
                 gameOverMessage.classList.add('show');
             }
@@ -221,7 +275,7 @@
 
         frame++;
     }
-    
+
     function gameLoop() {
         if (!gameOver) {
             update();
